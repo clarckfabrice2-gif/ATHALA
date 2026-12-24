@@ -6,6 +6,7 @@ import musselsImage from './assets/mussels.jpg';
 import fishImage from './assets/fish.jpg';
 import saladImage from './assets/salad.jpg';
 import prawnsImage from './assets/prawns.jpg';
+import athalaLogo from './assets/athala-logo.png';
 
 const dishes = [
   {
@@ -91,8 +92,101 @@ function Icon({ name, size = 22, ...props }) {
 function Logo() {
   return (
     <div className="brand" aria-label="Athala">
-      <span className="brand-shell">A</span>
-      <span className="brand-name">ATHALA</span>
+      <img className="brand-logo" src={athalaLogo} alt="Athala" />
+    </div>
+  );
+}
+
+function ClientIcon({ name, size = 42 }) {
+  const common = { fill: 'none', stroke: 'currentColor', strokeWidth: 2.2, strokeLinecap: 'round', strokeLinejoin: 'round' };
+  const icons = {
+    qr: <><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2v6h-2zM14 18h2v2h-2z" /><path d="M6 6h2v2H6zM16 6h2v2h-2zM6 16h2v2H6z" fill="currentColor" stroke="none" /></>,
+    waiter: <><path d="M4 16h16M6 16a6 6 0 0 1 12 0M12 5v2" /><path d="M17 5a5 5 0 0 1 3 4M19 2a9 9 0 0 1 4 7" className="service-waves" /></>,
+    bill: <><path d="M6 3h12v17l-3-2-3 2-3-2-3 2V3Z" /><path d="M9 8h6M9 12h4M10 15l1.5 1.5L15 13" /></>,
+    bed: <><path d="M4 19V7M4 15h17v4M7 15v-4h5a3 3 0 0 1 3 3v1M4 10h2a2 2 0 0 1 2 2v3M21 15v-3" /></>,
+    clipboard: <><path d="M8 5H6v16h13V5h-3M9 3h6v4H9zM9 11h7M9 15h7" /></>,
+    star: <path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-2.9-5.6 2.9 1.1-6.2L3 9.6l6.2-.9L12 3Z" />,
+    bell: <><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" /></>,
+    shell: <><path d="M4 20c1-8 4-15 9-16 4-.8 7 3 7 7-3-1-5 0-7 2-2 2-4 5-9 7Z" /><path d="M4 20c4-3 8-5 16-9M7 16l-1-5M10 13l-.1-5M14 11l1-5" /></>,
+    globe: <><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></>,
+  };
+  return <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" {...common}>{icons[name]}</svg>;
+}
+
+function ClientTableExperience({ tableNumber, onOrder, onWaiter, onBill, onAdd }) {
+  const recommendations = [
+    { id: 1, name: 'Moules Marinière', description: 'Classique et savoureuse', rating: '4,9', image: musselsImage },
+    { id: 2, name: 'Poisson Grillé', description: 'Frais du jour', rating: '4,8', image: fishImage },
+    { id: 3, name: 'Salade de la Mer', description: 'Légère et fraîche', rating: '4,7', image: saladImage },
+    { id: 4, name: 'Crevettes Grillées', description: 'À l’ail et au citron', rating: '4,8', image: prawnsImage },
+  ];
+
+  return (
+    <div className="client-table-screen">
+      <header className="client-header">
+        <button className="client-menu-button" aria-label="Menu"><Icon name="menu" size={27} /></button>
+        <div className="client-brand"><img src={athalaLogo} alt="Athala" /></div>
+        <button className="client-language"><ClientIcon name="globe" size={18} /> FR <span>⌄</span></button>
+      </header>
+
+      <main className="client-main">
+        <section className="client-welcome">
+          <div className="client-wave" />
+          <div className="client-welcome-card">
+            <span className="client-welcome-check"><Icon name="check" size={30} /></span>
+            <span><strong>Table N° {tableNumber}</strong><em>Bienvenue !</em></span>
+          </div>
+        </section>
+
+        <section className="client-services" aria-label="Services">
+          <button className="client-service-card" onClick={onOrder}>
+            <ClientIcon name="qr" />
+            <span><strong>Table Ordering</strong><small>Consultez le menu et commandez</small></span>
+            <b className="client-arrow">›</b>
+          </button>
+          <button className="client-service-card" onClick={onWaiter}>
+            <ClientIcon name="waiter" />
+            <span><strong>Call Waiter</strong><small>Appelez un serveur ou demandez de l'aide</small></span>
+            <b className="client-arrow">›</b>
+          </button>
+          <button className="client-service-card" onClick={onBill}>
+            <ClientIcon name="bill" />
+            <span><strong>Digital Bill Request</strong><small>Demandez votre addition</small></span>
+            <b className="client-arrow">›</b>
+          </button>
+          <button className="client-service-card" onClick={onOrder}>
+            <ClientIcon name="bed" />
+            <span><strong>Room Service</strong><small>Commandez depuis votre chambre</small></span>
+            <b className="client-arrow">›</b>
+          </button>
+        </section>
+
+        <section className="client-recommendations">
+          <h1>⭐ Nos Recommandations</h1>
+          <p>Les incontournables d'Athala</p>
+          <div className="client-dish-grid">
+            {recommendations.map((dish) => (
+              <article className="client-dish-card" key={dish.name}>
+                <img src={dish.image} alt="" />
+                <div className="client-dish-info">
+                  <strong>{dish.name}</strong>
+                  <span>{dish.description}</span>
+                  <span className="client-rating">★ {dish.rating}</span>
+                  <button aria-label={`Ajouter ${dish.name}`} onClick={() => onAdd(dish)} className="client-add">+</button>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <div className="iris-logo"><span>IRIS</span><small>Initiative des jeunes pour la Recherche,<br />l’Informatique et les Sciences</small></div>
+      </main>
+
+      <nav className="client-bottom-nav" aria-label="Navigation">
+        <button><ClientIcon name="clipboard" size={31} /><span>Mes commandes</span></button>
+        <button><ClientIcon name="star" size={31} /><span>Noter le repas</span></button>
+        <button className="client-notifications"><ClientIcon name="bell" size={31} /><span>Notifications</span><b>1</b></button>
+      </nav>
     </div>
   );
 }
@@ -143,6 +237,7 @@ function App() {
   const cartCount = Object.values(cart).reduce((sum, count) => sum + count, 0);
   const cartTotal = Object.entries(cart).reduce((sum, [id, count]) => sum + dishes.find((dish) => dish.id === Number(id)).price * count, 0);
   const filteredDishes = useMemo(() => category === 'Tout voir' ? dishes : dishes.filter((dish) => dish.category === category), [category]);
+  const tableMatch = window.location.pathname.match(/^\/client\/table\/([^/]+)\/?$/);
 
   const notify = (message) => {
     setToast(message);
@@ -165,6 +260,16 @@ function App() {
     setPage('menu');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
+
+  if (tableMatch && page === 'home') {
+    return <ClientTableExperience
+      tableNumber={decodeURIComponent(tableMatch[1])}
+      onOrder={openMenu}
+      onWaiter={() => setModal('waiter')}
+      onBill={() => setModal('bill')}
+      onAdd={(dish) => addToCart(dishes[dish.id - 1])}
+    />;
+  }
 
   return (
     <div className="app-shell">
